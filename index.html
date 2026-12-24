@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>
+                Task Management & Automation
+            </h1>
+            <button id="exportCsvBtn" class="btn-secondary">Export CSV</button>
+        </header>
+        <div
+           id="alertBox" class="alert hidden">
+        </div>
+
+          <section class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <p id="statTotal">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p id="statPending">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <p id="statCompleted">0</p>
+            </div>
+            <div class="stat-card overdue-card">
+                <h3>Overdue</h3>
+                <p id="statOverdue">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Due Today</h3>
+                <p id="statToday">0</p>
+            </div>
+        </section>
+          
+         <section class="form-section">
+            <h2 id="formTitle">Add New Task</h2>
+            <form id="taskForm">
+                <input type="hidden" id="taskId">
+                <div class="form-row">
+                    <input type="text" id="title" placeholder="Task Title *" required>
+                    <select id="category">
+                        <option value="Work">Work</option>
+                        <option value="Study">Study</option>
+                        <option value="Personal">Personal</option>
+                        <option value="General" selected>General</option>
+                    </select>
+                </div>
+
+           <textarea id="description" placeholder="Task Description (Optional)" rows="2"></textarea>
+                <div class="form-row">
+                    <select id="priority" required>
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+                    <input type="date" id="due_date" required>
+                    <select id="status">
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                
+              <div class="form-actions">
+                    <button type="submit" id="submitBtn" class="btn-primary">Save Task</button>
+                    <button type="button" id="cancelEditBtn" class="btn-secondary hidden">Cancel Edit</button>
+                </div>
+            </form>
+        </section>
+        
+           <section class="filters">
+            <input type="text" id="searchInput" placeholder="Search tasks by title or description...">
+            <select id="filterStatus">
+                <option value="All">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+                <option value="Overdue">Overdue</option>
+            </select>
+            <select id="filterPriority">
+                <option value="All">All Priorities</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+            </select>
+        </section>
+
+        <section class="table-container">
+             <table>
+                <thead>
+                    <tr>
+                        <th>Title & Description</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="taskTableBody">
+                </tbody>
+             </table>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
